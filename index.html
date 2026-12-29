@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тусенок — ГИД</title>
+<style>
+:root{
+  --pine-900:#11271f;
+  --pine-800:#173a2f;
+  --pine-700:#1e4b3a;
+  --pine-600:#2c624c;
+  --pine-100:#dbe6da;
+  --moss:#8ca98a;
+  --bg:#eef0e5;
+  --surface:#fbfaf3;
+  --surface-2:#f2f1e6;
+  --ink:#1b2a23;
+  --ink-soft:#52615a;
+  --line:#d9ddca;
+  --gold:#d99a26;
+  --gold-soft:#e7bc63;
+  --brick:#b4452e;
+  --radius:16px;
+  --toolbar-bg:rgba(238,240,229,.88);
+  --shadow:0 1px 2px rgba(18,39,31,.06),0 10px 30px rgba(18,39,31,.09);
+}
+html[data-theme="dark"]{
+  --pine-900:#0b1812; --pine-800:#0e1f18; --pine-700:#173a2f; --pine-600:#2c624c; --pine-100:#24332a;
+  --moss:#5f8063;
+  --bg:#0f1612; --surface:#16211b; --surface-2:#1c2a22;
+  --ink:#e8efe6; --ink-soft:#9fb3a4;
+  --line:#2a3a30;
+  --gold:#e0a83a; --gold-soft:#e7bc63;
+  --toolbar-bg:rgba(15,22,18,.88);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,serif}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#f4f2e6;
+  background:radial-gradient(1200px 600px at 85% -10%,#2c624c 0%,transparent 55%),
+             radial-gradient(900px 500px at -10% 110%,#173a2f 0%,transparent 60%),
+             linear-gradient(160deg,#11271f 0%,#1e4b3a 100%);
+  padding:44px clamp(20px,5vw,64px) 40px;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 70%);
+}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto;z-index:1}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.logo{width:52px;height:52px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.brand-name{display:block;font-size:20px;font-weight:700;letter-spacing:.02em}
+.brand-name em{font-style:normal;color:var(--gold-soft)}
+.brand-tag{display:block;font-size:13px;color:#c8d8ca;margin-top:1px}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold-soft);margin:0 0 16px;
+}
+.hero-kicker::before{content:"";width:26px;height:1px;background:var(--gold-soft)}
+.hero h1{
+  font-family:Georgia,serif;font-weight:600;line-height:1.06;
+  font-size:clamp(34px,6vw,64px);margin:0 0 18px;letter-spacing:-.01em;
+}
+.hero h1 .route-line{color:var(--gold-soft)}
+.hero-sub{margin:0 0 22px;color:#eef4e8;font-size:clamp(17px,2.4vw,22px);font-weight:500}
+.hero-stats-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 30px;font-size:15px;color:#c8d8ca}
+.hero-stats-line .s{display:inline-flex;align-items:center;gap:8px}
+.hero-stats-line .s b{color:#fff;font-weight:700;font-family:Georgia,serif;font-size:18px}
+.hero-stats-line .ic{font-size:16px;opacity:.92}
+.hero-stats-line .sep{color:rgba(255,255,255,.32)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:18px 14px;text-align:center;backdrop-filter:blur(4px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:96px;
+}
+.stat b{font-family:Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:600;color:#fff;line-height:1;white-space:nowrap}
+.stat span{font-size:12.5px;color:#b9cbb9;letter-spacing:.04em;line-height:1.3}
+.stat.cat b{font-family:"Segoe UI Symbol","Segoe UI Emoji","Segoe UI",sans-serif;font-size:23px;letter-spacing:0}
+.stat.cat{cursor:pointer;user-select:none;transition:transform .35s ease,box-shadow .2s ease}
+.stat.cat:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 26px rgba(231,188,99,.32),0 0 0 1px rgba(231,188,99,.25)}
+.stat.cat.shake{animation:cat-panic .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes cat-panic{
+  10%,90%{transform:translate3d(-1px,0,0) rotate(-1deg)}
+  20%,80%{transform:translate3d(2px,-1px,0) rotate(1.2deg)}
+  30%,50%,70%{transform:translate3d(-3px,1px,0) rotate(-1.8deg)}
+  40%,60%{transform:translate3d(3px,-1px,0) rotate(1.8deg)}
+}
+.burst{position:fixed;pointer-events:none;font-size:26px;z-index:999;will-change:transform,opacity;animation:cat-fly .9s ease-out forwards}
+@keyframes cat-fly{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot))}
+}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px clamp(20px,5vw,64px);background:var(--toolbar-bg);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+
+/* ---------- layout ---------- */
+.layout{max-width:1180px;margin:0 auto;padding:30px clamp(20px,5vw,64px) 60px;display:grid;grid-template-columns:220px 1fr;gap:34px}
+.route{position:sticky;top:92px;align-self:start}
+.route-list{list-style:none;margin:0;padding:0;position:relative}
+.route-list li{position:relative;margin:0 0 4px}
+.route-list a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;font-size:14px;color:var(--ink-soft);transition:.18s}
+.route-list a:hover{color:var(--ink)}
+.route-list .pin{
+  width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;
+  background:var(--surface);border:2px solid var(--moss);font-weight:700;font-size:14px;color:var(--pine-700);
+  font-family:Georgia,serif;z-index:1;transition:.18s;
+}
+.route-list a:hover .pin{border-color:var(--gold);color:var(--pine-700)}
+.route-progress{margin-top:14px;font-size:12px;color:var(--ink-soft)}
+.route-progress .bar{height:6px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.route-progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .5s}
+
+/* ---------- module ---------- */
+.module{margin:0 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.module-head{
+  width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;text-align:left;transition:background .18s;
+}
+.module-head:hover{background:var(--surface-2)}
+.module-pin{
+  width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;
+  background:var(--pine-700);color:#f6f3e4;font-family:Georgia,serif;font-size:20px;font-weight:700;
+  box-shadow:0 4px 12px rgba(30,75,58,.25);
+}
+.module-text{flex:1}
+.module-title{display:block;font-family:Georgia,serif;font-size:21px;font-weight:600;line-height:1.2}
+.module-period{display:block;font-size:13px;color:var(--ink-soft);margin-top:3px}
+.module-done{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--pine-700);background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-left:6px}
+html[data-theme="dark"] .module-done{color:var(--gold-soft)}
+.module-chev{width:30px;height:30px;flex:0 0 auto;border:1px solid var(--line);border-radius:50%;position:relative;transition:.25s}
+.module-chev::after{content:"";position:absolute;left:10px;top:12px;width:8px;height:8px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);transition:.25s}
+.module.open .module-chev::after{transform:rotate(-135deg);top:10px}
+.module-body{display:none;padding:4px 22px 26px;border-top:1px solid var(--line)}
+.module.open .module-body{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.module-blurb{color:var(--ink-soft);margin:16px 0 6px;font-size:15px}
+
+.block{margin:18px 0 6px}
+.block-title{
+  font-family:Georgia,serif;font-size:17px;font-weight:600;margin:0 0 12px;display:flex;align-items:baseline;gap:8px;
+  padding-bottom:8px;border-bottom:1px solid var(--surface-2);
+}
+.count{font-family:-apple-system,Segoe UI,sans-serif;font-size:12px;color:var(--ink-soft);background:var(--surface-2);padding:2px 9px;border-radius:99px}
+
+/* видео */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.video{position:relative;text-align:left;border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);transition:.2s}
+.video:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--moss)}
+.video-cover{
+  position:relative;display:block;height:100px;overflow:hidden;
+  background:linear-gradient(160deg,#244a3a,#3a6b55 55%,#6f9271);
+}
+.video-hill{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(160deg,rgba(217,154,38,.55),rgba(217,154,38,.15));clip-path:polygon(0 100%,0 55%,18% 30%,36% 52%,55% 20%,74% 44%,100% 8%,100% 100%)}
+.video-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:15px;color:var(--pine-700);
+  box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2;
+}
+.video:hover .video-play{background:var(--gold-soft)}
+.video-label{display:block;padding:10px 12px 12px}
+.video-label b{display:block;font-size:14px;font-weight:600}
+.video-label i{display:block;font-style:normal;font-size:12px;color:var(--ink-soft);margin-top:1px}
+.video-progress{display:block;height:5px;background:var(--surface-2)}
+.video-progress-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .4s}
+
+/* файлы */
+.file-list{display:grid;grid-template-columns:1fr;gap:8px}
+.file-list.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.file{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);transition:.18s;text-align:left;width:100%;
+}
+.file:hover{border-color:var(--moss);transform:translateX(3px)}
+.file-badge{
+  flex:0 0 auto;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;
+  font-size:11px;font-weight:700;letter-spacing:.04em;color:#f6f3e4;
+  background:linear-gradient(150deg,var(--pine-600),var(--pine-700));
+}
+.file[data-kind="video"] .file-badge{background:linear-gradient(150deg,#b4452e,#8f3322)}
+.file-name{flex:1;font-size:14px;line-height:1.35;color:var(--ink)}
+
+/* презентации */
+.pres-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pres-group{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pres-title{font-size:13px;font-weight:600;color:var(--pine-700);margin:0 0 10px;letter-spacing:.02em}
+.pres-group .file{padding:8px 10px;border-radius:9px;background:var(--surface)}
+.pres-group .file-badge{width:38px;height:38px;font-size:10px;border-radius:8px}
+
+/* аттестация / заметки */
+.note{background:var(--surface-2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.5px;color:var(--ink-soft);margin:0 0 14px}
+.quiz{
+  display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;
+  border:1px dashed var(--moss);color:var(--ink-soft);font-size:14px;transition:.18s;
+}
+.quiz:hover{border-color:var(--pine-600);color:var(--ink)}
+.quiz-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(217,154,38,.2)}
+
+/* final / docs accent */
+.module.final .module-pin{background:var(--gold);color:var(--pine-900)}
+.module.docs .module-pin{background:var(--brick)}
+
+/* footer */
+.footer{max-width:1180px;margin:0 auto;padding:20px clamp(20px,5vw,64px) 50px;color:var(--ink-soft);font-size:13px;text-align:center}
+.footer .divider{height:1px;background:var(--line);margin-bottom:26px}
+.footer b{color:var(--ink)}
+.footer .compass{font-size:16px;margin-right:6px}
+.footer-note{margin-top:22px}
+
+/* кнопка темы (низ, по центру) */
+.theme-switch-wrap{display:flex;justify-content:center;margin:0 0 8px}
+.theme-switch{
+  display:flex;align-items:center;gap:16px;width:min(560px,100%);padding:18px 22px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:.2s;text-align:left;
+}
+.theme-switch:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ts-ic{font-size:28px;line-height:1}
+.ts-txt{flex:1}
+.ts-txt b{display:block;font-size:15.5px;color:var(--ink);font-weight:600}
+.ts-txt i{display:block;font-style:normal;font-size:13px;color:var(--ink-soft);margin-top:2px}
+.ts-arrow{font-size:16px;color:var(--ink-soft);transition:.2s}
+.theme-switch:hover .ts-arrow{transform:translateX(3px);color:var(--gold)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(10,20,16,.72);backdrop-filter:blur(4px)}
+.modal-dialog{position:relative;width:min(960px,94vw);max-height:88vh;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.modal-close{
+  position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;
+  background:rgba(17,39,31,.72);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;transition:.18s;
+}
+.modal-close:hover{background:var(--brick)}
+.modal-media{height:82vh;max-height:82vh}
+.modal-media iframe,.modal-media video{width:100%;height:100%;border:0;display:block;background:#000}
+.modal-title{padding:12px 16px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);font-weight:600}
+
+/* тёмная тема для статичных элементов */
+html[data-theme="dark"] .hero{background:radial-gradient(1200px 600px at 85% -10%,#23483a 0%,transparent 55%),radial-gradient(900px 500px at -10% 110%,#10231b 0%,transparent 60%),linear-gradient(160deg,#0b1812 0%,#173a2f 100%)}
+html[data-theme="dark"] .video-cover{background:linear-gradient(160deg,#1c382c,#2c5a44 55%,#4a6d4e)}
+html[data-theme="dark"] .modal-dialog{background:var(--surface)}
+html[data-theme="dark"] .route-list .pin{color:var(--ink);border-color:var(--gold)}
+html[data-theme="dark"] .route-list a:hover .pin{color:var(--ink)}
+html[data-theme="dark"] .pres-title{color:var(--gold-soft)}
+
+/* поиск */
+.search{
+  display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:180px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.search input::placeholder{color:var(--ink-soft)}
+.search .search-icon{font-size:14px;color:var(--ink-soft)}
+.search .search-clear{display:none;font-size:16px;color:var(--ink-soft);line-height:1;padding:0 2px}
+.search.has-q .search-clear{display:inline}
+.no-results{display:none;padding:30px 20px;text-align:center;color:var(--ink-soft);font-size:15px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);margin:0 0 22px}
+
+/* фильтр (выпадающий) */
+.filter{position:relative}
+.filter-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;width:56px;height:44px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:.18s;
+}
+.filter-toggle:hover{border-color:var(--pine-600)}
+.filter-emoji{font-size:21px;line-height:1}
+.filter-chev{font-size:11px;color:var(--ink-soft)}
+.filter-menu{
+  position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:40;
+}
+.filter-menu[hidden]{display:none}
+.filter-option{
+  display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:10px;
+  font-size:14px;color:var(--ink);text-align:left;transition:.15s;
+}
+.filter-option:hover{background:var(--surface-2)}
+.filter-option.active{background:var(--pine-700);color:#f4f2e6}
+.filter-option .fo-ic{font-size:16px;width:22px;text-align:center;flex:0 0 auto}
+
+/* пометка просмотренного */
+.video .done-toggle{
+  position:absolute;top:10px;right:10px;z-index:4;width:32px;height:32px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.75);background:rgba(17,39,31,.5);color:transparent;
+  font-size:17px;display:grid;place-items:center;transition:.18s;cursor:pointer;
+}
+.video .done-toggle:hover{border-color:var(--gold-soft);transform:scale(1.08)}
+.video.done .done-toggle{background:var(--gold);border-color:var(--gold);color:#173a2f}
+.file .done-toggle{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--moss);
+  background:var(--surface);color:transparent;font-size:16px;display:grid;place-items:center;transition:.18s;cursor:pointer;
+}
+.file .done-toggle:hover{border-color:var(--gold);transform:scale(1.08)}
+.file.done .done-toggle{background:var(--gold);border-color:var(--gold);color:#173a2f}
+.video.done{opacity:.82}
+.file.done{background:var(--surface-2)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);z-index:200;
+  background:var(--pine-800);color:#f4f2e6;padding:13px 22px;border-radius:999px;font-size:14.5px;
+  box-shadow:0 12px 34px rgba(0,0,0,.32);opacity:0;transition:opacity .25s,transform .25s;max-width:92vw;
+}
+html[data-theme="dark"] .toast{background:#23352a;border:1px solid var(--line)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;padding-top:20px}
+  .route{display:none}
+  .toolbar{padding:10px 16px}
+  .hero{padding:30px 16px 32px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat.cat{grid-column:1 / -1}
+  .stat{min-height:88px;padding:14px 12px}
+  .stat b{font-size:24px}
+  .filter-menu{right:auto;left:0}
+}
+@media(min-width:861px) and (max-width:912px){
+  .stats{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="none" stroke="#e7bc63" stroke-width="1.6" opacity=".9"/>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#e7bc63" stroke-width=".7" opacity=".5"/>
+        <path d="M32 7 L36.2 27.2 L57 32 L36.2 36.8 L32 57 L27.8 36.8 L7 32 L27.8 27.2 Z" fill="#e7bc63"/>
+        <path d="M32 7 L34.5 28.5 L57 32 L34.5 35.5 L32 57 L29.5 35.5 L7 32 L29.5 28.5 Z" fill="#d99a26"/>
+        <circle cx="32" cy="32" r="4.4" fill="#173a2f"/>
+        <text x="32" y="17.6" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" font-weight="700" fill="#173a2f">Т</text>
+      </svg>
+      <div>
+        <span class="brand-name">Тусенок<em style="margin: 0 8px">·</em>ГИД</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>модуля</span></div>
+      <div class="stat"><b id="video-done-stat">0 / 63</b><span>просмотрено занятий</span></div>
+      <div class="stat"><b id="docs-done-stat">0 / 68</b><span>документов</span></div>
+      <div class="stat"><b id="route-pct">00 %</b><span>пути пройдено</span></div>
+      <div class="stat cat" id="cat-stat"><b>ᓚᘏᗢ</b><span>котик</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="search" id="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Поиск: тема, занятие, файл…" autocomplete="off">
+    <button class="search-clear" id="search-clear" aria-label="Очистить поиск">✕</button>
+  </div>
+  <div class="filter" id="filter">
+    <button class="filter-toggle" id="filter-toggle" aria-haspopup="listbox" aria-expanded="false" title="Фильтр материалов">
+      <span class="filter-emoji" id="filter-emoji">🗂️</span>
+      <span class="filter-chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="filter-menu" id="filter-menu" role="listbox" hidden>
+      <button class="filter-option active" data-filter="all" role="option"><span class="fo-ic">🗂️</span><span>Всё</span></button>
+      <button class="filter-option" data-filter="video" role="option"><span class="fo-ic">🎬</span><span>Видео</span></button>
+      <button class="filter-option" data-filter="pres" role="option"><span class="fo-ic">📑</span><span>Презентации</span></button>
+      <button class="filter-option" data-filter="doc" role="option"><span class="fo-ic">📄</span><span>Документы</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="no-results" id="no-results">Ничего не найдено — попробуйте другое слово.</div>
+  <nav class="route" aria-label="Оглавление курса">
+    <ol class="route-list">
+<li><a href="#mod1"><span class="pin">1</span><span class="pin-txt">Модуль 1</span></a></li>
+<li><a href="#mod2"><span class="pin">2</span><span class="pin-txt">Модуль 2</span></a></li>
+<li><a href="#mod3"><span class="pin">3</span><span class="pin-txt">Модуль 3</span></a></li><li><a href="#final"><span class="pin">★</span><span class="pin-txt">Аттестация</span></a></li><li><a href="#docs"><span class="pin">✉</span><span class="pin-txt">Диплом</span></a></li>
+    </ol>
+    <div class="route-progress">
+      <div class="bar"><div class="fill" id="progress-fill"></div></div>
+    </div>
+  </nav>
+
+  <main>
+<section class="module" id="mod1">
+<button class="module-head" aria-expanded="false"><span class="module-pin">1</span><span class="module-text"><span class="module-title">Основы профессии и история России</span><span class="module-period">15 сентября — 5 октября</span></span><span class="module-chev" aria-hidden="true"></span></button>
+<div class="module-body">
+<p class="module-blurb">Введение в профессию: нормативно-правовые основы, туристские ресурсы и история России — от древних славян до XIX века.</p>
+<div class="block" data-cat="doc"><h3 class="block-title">Учебный план и УМК</h3><div class="file-list two"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/plan.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fplan.pdf"><span class="file-badge">PDF</span><span class="file-name">Учебный план. Модуль 1</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a> <a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/umk.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fumk.pdf"><span class="file-badge">PDF</span><span class="file-name">Учебно-методический комплекс. Модуль 1</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div>
+<div class="block" data-cat="video"><h3 class="block-title">Видеозаписи занятий <span class="count">21</span></h3><div class="video-grid"><button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/01.mp4" data-id="video-m1-1" aria-label="Смотреть занятие 1"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 1</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/02.mp4" data-id="video-m1-2" aria-label="Смотреть занятие 2"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 2</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/03.mp4" data-id="video-m1-3" aria-label="Смотреть занятие 3"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 3</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/04.mp4" data-id="video-m1-4" aria-label="Смотреть занятие 4"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 4</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/05.mp4" data-id="video-m1-5" aria-label="Смотреть занятие 5"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 5</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/06.mp4" data-id="video-m1-6" aria-label="Смотреть занятие 6"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 6</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/07.mp4" data-id="video-m1-7" aria-label="Смотреть занятие 7"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 7</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/08.mp4" data-id="video-m1-8" aria-label="Смотреть занятие 8"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 8</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/09.mp4" data-id="video-m1-9" aria-label="Смотреть занятие 9"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 9</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/10.mp4" data-id="video-m1-10" aria-label="Смотреть занятие 10"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 10</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/11.mp4" data-id="video-m1-11" aria-label="Смотреть занятие 11"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 11</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/12.mp4" data-id="video-m1-12" aria-label="Смотреть занятие 12"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 12</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/13.mp4" data-id="video-m1-13" aria-label="Смотреть занятие 13"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 13</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/14.mp4" data-id="video-m1-14" aria-label="Смотреть занятие 14"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 14</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/15.mp4" data-id="video-m1-15" aria-label="Смотреть занятие 15"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 15</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/16.mp4" data-id="video-m1-16" aria-label="Смотреть занятие 16"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 16</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/17.mp4" data-id="video-m1-17" aria-label="Смотреть занятие 17"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 17</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/18.mp4" data-id="video-m1-18" aria-label="Смотреть занятие 18"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 18</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/19.mp4" data-id="video-m1-19" aria-label="Смотреть занятие 19"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 19</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/20.mp4" data-id="video-m1-20" aria-label="Смотреть занятие 20"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 20</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/videos/21.mp4" data-id="video-m1-21" aria-label="Смотреть занятие 21"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 21</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button></div></div>
+<div class="block" data-cat="pres"><h3 class="block-title">Презентации <span class="count">23</span></h3><div class="pres-grid"><div class="pres-group"><h4 class="pres-title">Занятия 1–2</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/01-02/%D0%AD%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F01-02%2F%D0%AD%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C.pdf"><span class="file-badge">PDF</span><span class="file-name">Экскурсионная деятельность</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 3–4</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/03-04/%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D0%B2%D0%BE%D0%B5_%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F03-04%2F%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D0%B2%D0%BE%D0%B5_%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf"><span class="file-badge">PDF</span><span class="file-name">Правовое регулирование экскурсионной деятельности</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 5–6</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/05-06/%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE-%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%2B%D0%B0%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D1%8B%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%B4%D0%B5%D0%BB%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F05-06%2F%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE-%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%2B%D0%B0%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D1%8B%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%B4%D0%B5%D0%BB%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">Организационно-управленческие аспекты экскурсионного дела</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 7–8</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/07-08/%D0%A2%D0%B5%D0%BC%D0%B0%201.5%20%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20%D0%B8%20%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F07-08%2F%D0%A2%D0%B5%D0%BC%D0%B0%201.5%20%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20%D0%B8%20%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">Тема 1.5 лекция и практика</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятие 9</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/09/%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%BE%D0%B4%D0%B0_2.0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F09%2F%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%BE%D0%B4%D0%B0_2.0.pdf"><span class="file-badge">PDF</span><span class="file-name">Профессиограмма экскурсовода 2.0</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 10–12</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/10-12/%D0%92%D0%9E%D0%A1%D0%A2%D0%9E%D0%A7%D0%9D%D0%AB%D0%95%2B%D0%A1%D0%9B%D0%90%D0%92%D0%AF%D0%9D%D0%95%2B%D0%92%2B%D0%94%D0%A0%D0%95%D0%92%D0%9D%D0%9E%D0%A1%D0%A2%D0%98.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F10-12%2F%D0%92%D0%9E%D0%A1%D0%A2%D0%9E%D0%A7%D0%9D%D0%AB%D0%95%2B%D0%A1%D0%9B%D0%90%D0%92%D0%AF%D0%9D%D0%95%2B%D0%92%2B%D0%94%D0%A0%D0%95%D0%92%D0%9D%D0%9E%D0%A1%D0%A2%D0%98.pdf"><span class="file-badge">PDF</span><span class="file-name">ВОСТОЧНЫЕ СЛАВЯНЕ В ДРЕВНОСТИ</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/10-12/%D0%9D%D0%B0%D1%82%D0%B8%D1%81%D0%BA%2B%D0%BD%D0%B0%2B%D0%92%D0%BE%D1%81%D1%82%D0%BE%D0%BA.%2B%D0%92%D0%BE%D0%B7%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%2B%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B.%2B%D0%9A%D1%83%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2B%D0%B1%D0%B8%D1%82%D0%B2%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F10-12%2F%D0%9D%D0%B0%D1%82%D0%B8%D1%81%D0%BA%2B%D0%BD%D0%B0%2B%D0%92%D0%BE%D1%81%D1%82%D0%BE%D0%BA.%2B%D0%92%D0%BE%D0%B7%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%2B%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B.%2B%D0%9A%D1%83%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2B%D0%B1%D0%B8%D1%82%D0%B2%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">Натиск на Восток. Возвышение Москвы. Куликовская битва</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/10-12/%D0%9E%D0%91%D0%A0%D0%90%D0%97%D0%9E%D0%92%D0%AB%D0%90%D0%9D%D0%98%D0%95%2B%D0%94%D0%A0%D0%95%D0%92%D0%9D%D0%95%D0%A0%D0%A3%D0%A1%D0%A1%D0%9A%D0%9E%D0%93%D0%9E%2B%D0%93%D0%9E%D0%A1%D0%A3%D0%94%D0%90%D0%A0%D0%A1%D0%A2%D0%92%D0%90.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F10-12%2F%D0%9E%D0%91%D0%A0%D0%90%D0%97%D0%9E%D0%92%D0%AB%D0%90%D0%9D%D0%98%D0%95%2B%D0%94%D0%A0%D0%95%D0%92%D0%9D%D0%95%D0%A0%D0%A3%D0%A1%D0%A1%D0%9A%D0%9E%D0%93%D0%9E%2B%D0%93%D0%9E%D0%A1%D0%A3%D0%94%D0%90%D0%A0%D0%A1%D0%A2%D0%92%D0%90.pdf"><span class="file-badge">PDF</span><span class="file-name">ОБРАЗОВЫАНИЕ ДРЕВНЕРУССКОГО ГОСУДАРСТВА</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/10-12/%D0%A0%D1%83%D1%81%D1%8C%2B%D0%BF%D1%80%D0%B8%2B%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%B8%D1%87%D0%B0%D1%85.%2B%D0%A0%D0%B0%D0%B7%D0%B4%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F10-12%2F%D0%A0%D1%83%D1%81%D1%8C%2B%D0%BF%D1%80%D0%B8%2B%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%B8%D1%87%D0%B0%D1%85.%2B%D0%A0%D0%B0%D0%B7%D0%B4%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C.pdf"><span class="file-badge">PDF</span><span class="file-name">Русь при Ярославичах. Раздробленность</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/10-12/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D0%B7%D0%B0%D0%B2%D0%BE%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%2B%D0%BC%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B9%2B%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B8%D0%B8.%2B%D0%91%D0%B0%D1%82%D1%8B%D0%B5%D0%B2%D0%BE%2B%D0%BD%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F10-12%2F%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D0%B7%D0%B0%D0%B2%D0%BE%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%2B%D0%BC%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B9%2B%D0%B8%D0%BC%D0%BF%D0%B5%D1%80%D0%B8%D0%B8.%2B%D0%91%D0%B0%D1%82%D1%8B%D0%B5%D0%B2%D0%BE%2B%D0%BD%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5.pdf"><span class="file-badge">PDF</span><span class="file-name">Создание и завоевания монгольской империи. Батыево нашествие</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/10-12/%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%2B%D0%9C%D1%83%D0%B4%D1%80%D1%8B%D0%B9%2B%2B%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%2B%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F10-12%2F%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%2B%D0%9C%D1%83%D0%B4%D1%80%D1%8B%D0%B9%2B%2B%D0%A1%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%2B%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE.pdf"><span class="file-badge">PDF</span><span class="file-name">Ярослав Мудрый Социально-политическое устройство</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 13–15</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/13-15/%D0%A0%D0%BE%D0%BB%D1%8C%2B%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%81%D0%BA%D0%B8%D1%85%2B%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BE%D0%B2%2B%D0%B2%2B%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9%2B%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F13-15%2F%D0%A0%D0%BE%D0%BB%D1%8C%2B%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%81%D0%BA%D0%B8%D1%85%2B%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%BE%D0%B2%2B%D0%B2%2B%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9%2B%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf"><span class="file-badge">PDF</span><span class="file-name">Роль туристских ресурсов в организации экскурсионной деятельности</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/13-15/%D0%A2%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%81%D0%BA%D0%B8%D0%B5%2B%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D1%8B%2B%D0%B8%2B%D0%B8%D1%85%2B%D1%80%D0%BE%D0%BB%D1%8C%2B%D0%B2%2B%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B8%2B%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%BE%D0%B4%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F13-15%2F%D0%A2%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%81%D0%BA%D0%B8%D0%B5%2B%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D1%8B%2B%D0%B8%2B%D0%B8%D1%85%2B%D1%80%D0%BE%D0%BB%D1%8C%2B%D0%B2%2B%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B8%2B%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%BE%D0%B4%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">Туристские ресурсы и их роль в обеспечении деятельности экскурсовода</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 16–18</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/16-18/%D0%98%D0%B2%D0%B0%D0%BD%2B%D0%93%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F16-18%2F%D0%98%D0%B2%D0%B0%D0%BD%2B%D0%93%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9.pdf"><span class="file-badge">PDF</span><span class="file-name">Иван Грозный</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/16-18/%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B5%D0%B4%D0%B8%D0%BD%D0%BE%D0%B3%D0%BE%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B0.%20%D0%9F%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D1%80%D0%B4%D1%8B%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%B3%D0%B0.%20%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D1%8F%D1%8F%20%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%D0%BF%D1%80%D0%B8%20%D0%98%D0%B2%D0%B0%D0%BD%D0%B5III%20%D0%B8%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B8III.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F16-18%2F%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B5%D0%B4%D0%B8%D0%BD%D0%BE%D0%B3%D0%BE%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B0.%20%D0%9F%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D1%80%D0%B4%D1%8B%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%B3%D0%B0.%20%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D1%8F%D1%8F%20%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%D0%BF%D1%80%D0%B8%20%D0%98%D0%B2%D0%B0%D0%BD%D0%B5III%20%D0%B8%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B8III.pdf"><span class="file-badge">PDF</span><span class="file-name">Образование единогоМосковского государства. Падение ордынского ига. Внешняя политика России при ИванеIII и ВасилииIII</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/16-18/%D0%A0%D0%9E%D0%A1%D0%A1%D0%98%D0%AF%2B%D0%92%2BXVII%2B%D0%92%D0%95%D0%9A%D0%95.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F16-18%2F%D0%A0%D0%9E%D0%A1%D0%A1%D0%98%D0%AF%2B%D0%92%2BXVII%2B%D0%92%D0%95%D0%9A%D0%95.pdf"><span class="file-badge">PDF</span><span class="file-name">РОССИЯ В XVII ВЕКЕ</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/16-18/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5%2B%D0%B2%D1%80%D0%B5%D0%BC%D1%8F.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F16-18%2F%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5%2B%D0%B2%D1%80%D0%B5%D0%BC%D1%8F.pdf"><span class="file-badge">PDF</span><span class="file-name">Смутное время</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/16-18/%D0%AD%D0%BF%D0%BE%D1%85%D0%B0%2B%D0%9F%D0%B5%D1%82%D1%80%D0%B0%2BI.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F16-18%2F%D0%AD%D0%BF%D0%BE%D1%85%D0%B0%2B%D0%9F%D0%B5%D1%82%D1%80%D0%B0%2BI.pdf"><span class="file-badge">PDF</span><span class="file-name">Эпоха Петра I</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 19–21</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/19-21/%D0%90%D0%9B%D0%95%D0%9A%D0%A1%D0%90%D0%9D%D0%94%D0%A0%2BI%2B.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F19-21%2F%D0%90%D0%9B%D0%95%D0%9A%D0%A1%D0%90%D0%9D%D0%94%D0%A0%2BI%2B.pdf"><span class="file-badge">PDF</span><span class="file-name">АЛЕКСАНДР I</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/19-21/%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F19-21%2F%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2.pdf"><span class="file-badge">PDF</span><span class="file-name">Восстание декабристов</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/19-21/%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%2B%D0%B2%2B%D1%86%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F%2BI.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F19-21%2F%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%2B%D0%B2%2B%D1%86%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F%2BI.pdf"><span class="file-badge">PDF</span><span class="file-name">Россия в царствование Николая I</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/19-21/%D0%AD%D0%BF%D0%BE%D1%85%D0%B0%2B%D0%B4%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D1%8B%D1%85%2B%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%BE%D0%B2.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F19-21%2F%D0%AD%D0%BF%D0%BE%D1%85%D0%B0%2B%D0%B4%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D1%8B%D1%85%2B%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%BE%D0%B2.pdf"><span class="file-badge">PDF</span><span class="file-name">Эпоха дворцовых переворотов</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/presentations/19-21/%D0%AD%D0%9F%D0%9E%D0%A5%D0%90%2B%D0%95%D0%9A%D0%90%D0%A2%D0%95%D0%A0%D0%98%D0%9D%D0%AB%2BII.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fpresentations%2F19-21%2F%D0%AD%D0%9F%D0%9E%D0%A5%D0%90%2B%D0%95%D0%9A%D0%90%D0%A2%D0%95%D0%A0%D0%98%D0%9D%D0%AB%2BII.pdf"><span class="file-badge">PDF</span><span class="file-name">ЭПОХА ЕКАТЕРИНЫ II</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div></div></div>
+<div class="block" data-cat="doc"><h3 class="block-title">Промежуточная аттестация</h3><p class="note">Выбрать элемент 📋 Итоговая аттестация Внимательно ознакомьтесь с п...<br> 📋 Промежуточная аттестация. Модуль №1<br> Чтобы получить доступ к аттестации, убедитесь, что все видеозаписи Модуля №1 отмечены статусом «Выполнено» . Внимательно ознакомьтесь с порядком действий и важными правилами перед началом.<br> 📌 <br> Порядок действий<br> 1<br> Изучите раздел «Задание для промежуточной аттестации» учебно-методического комплекса Модуля №1 </p><div class="file-list two"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m1/attestaciya/instrukciya.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm1%2Fattestaciya%2Finstrukciya.pdf"><span class="file-badge">PDF</span><span class="file-name">Инструкция по промежуточной аттестации</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<button class="file" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m1/attestaciya/videoinstrukciya.mp4" data-kind="video" data-id="file-m1-attvideo"><span class="file-badge">VIDEO</span><span class="file-name">Видеоинструкция по аттестации</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></button></div><a class="quiz" href="https://dpo.rguts.ru/mod/quiz/view.php?id=3581" target="_blank" rel="noopener"><span class="quiz-dot"></span>Тест — проходится онлайн на платформе</a></div>
+</div></section>
+<section class="module" id="mod2">
+<button class="module-head" aria-expanded="false"><span class="module-pin">2</span><span class="module-text"><span class="module-title">Проектирование экскурсионного маршрута</span><span class="module-period">6 — 26 октября</span></span><span class="module-chev" aria-hidden="true"></span></button>
+<div class="module-body">
+<p class="module-blurb">От идеи до готового маршрута: проектирование, текст экскурсии, методические приёмы и апробация.</p>
+<div class="block" data-cat="doc"><h3 class="block-title">Учебный план и УМК</h3><div class="file-list two"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/plan.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fplan.pdf"><span class="file-badge">PDF</span><span class="file-name">Учебный план. Модуль 2</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a> <a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/umk.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fumk.pdf"><span class="file-badge">PDF</span><span class="file-name">Учебно-методический комплекс. Модуль 2</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div>
+<div class="block" data-cat="video"><h3 class="block-title">Видеозаписи занятий <span class="count">21</span></h3><div class="video-grid"><button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/01.mp4" data-id="video-m2-1" aria-label="Смотреть занятие 1"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 1</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/02.mp4" data-id="video-m2-2" aria-label="Смотреть занятие 2"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 2</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/03.mp4" data-id="video-m2-3" aria-label="Смотреть занятие 3"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 3</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/04.mp4" data-id="video-m2-4" aria-label="Смотреть занятие 4"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 4</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/05.mp4" data-id="video-m2-5" aria-label="Смотреть занятие 5"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 5</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/06.mp4" data-id="video-m2-6" aria-label="Смотреть занятие 6"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 6</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/07.mp4" data-id="video-m2-7" aria-label="Смотреть занятие 7"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 7</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/08.mp4" data-id="video-m2-8" aria-label="Смотреть занятие 8"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 8</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/09.mp4" data-id="video-m2-9" aria-label="Смотреть занятие 9"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 9</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/10.mp4" data-id="video-m2-10" aria-label="Смотреть занятие 10"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 10</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/11.mp4" data-id="video-m2-11" aria-label="Смотреть занятие 11"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 11</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/12.mp4" data-id="video-m2-12" aria-label="Смотреть занятие 12"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 12</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/13.mp4" data-id="video-m2-13" aria-label="Смотреть занятие 13"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 13</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/14.mp4" data-id="video-m2-14" aria-label="Смотреть занятие 14"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 14</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/15.mp4" data-id="video-m2-15" aria-label="Смотреть занятие 15"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 15</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/16.mp4" data-id="video-m2-16" aria-label="Смотреть занятие 16"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 16</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/17.mp4" data-id="video-m2-17" aria-label="Смотреть занятие 17"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 17</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/18.mp4" data-id="video-m2-18" aria-label="Смотреть занятие 18"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 18</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/19.mp4" data-id="video-m2-19" aria-label="Смотреть занятие 19"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 19</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/20.mp4" data-id="video-m2-20" aria-label="Смотреть занятие 20"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 20</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m2/videos/21.mp4" data-id="video-m2-21" aria-label="Смотреть занятие 21"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 21</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button></div></div>
+<div class="block" data-cat="pres"><h3 class="block-title">Презентации <span class="count">21</span></h3><div class="pres-grid"><div class="pres-group"><h4 class="pres-title">Занятия 1–3</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/01-03/1_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_1.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F01-03%2F1_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_1.pdf"><span class="file-badge">PDF</span><span class="file-name">1 Проектирование и формирование экскурсионного маршрута Этап 1</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/01-03/2_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_2.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F01-03%2F2_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_2.pdf"><span class="file-badge">PDF</span><span class="file-name">2 Проектирование и формирование экскурсионного маршрута Этап 2</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/01-03/3_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_3.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F01-03%2F3_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_3.pdf"><span class="file-badge">PDF</span><span class="file-name">3 Проектирование и формирование экскурсионного маршрута Этап 3</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/01-03/4_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_4.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F01-03%2F4_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_4.pdf"><span class="file-badge">PDF</span><span class="file-name">4 Проектирование и формирование экскурсионного маршрута Этап 4</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/01-03/5_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_5.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F01-03%2F5_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_5.pdf"><span class="file-badge">PDF</span><span class="file-name">5 Проектирование и формирование экскурсионного маршрута Этап 5</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/01-03/6_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_6.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F01-03%2F6_%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D0%B8%2B%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%2B%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0_%D0%AD%D1%82%D0%B0%D0%BF_6.pdf"><span class="file-badge">PDF</span><span class="file-name">6 Проектирование и формирование экскурсионного маршрута Этап 6</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 4–6</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/04-06/27.04.%20%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2.docx" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F04-06%2F27.04.%20%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2.docx"><span class="file-badge">DOC</span><span class="file-name">27.04. Примеры текстов</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/04-06/27.04.%20%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B8%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F04-06%2F27.04.%20%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B8%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">27.04. Техники создания текста экскурсионного маршрута</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/04-06/27.04.%20%D0%AD%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F04-06%2F27.04.%20%D0%AD%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82.pdf"><span class="file-badge">PDF</span><span class="file-name">27.04. Экскурсионнй контент</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 7–9</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/07-09/28.04.%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F07-09%2F28.04.%20%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.pdf"><span class="file-badge">PDF</span><span class="file-name">28.04. Документационное обеспечение экскурсионной деятельности</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/07-09/28.04.%20%D0%A4%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8.docx" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F07-09%2F28.04.%20%D0%A4%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8.docx"><span class="file-badge">DOC</span><span class="file-name">28.04. Фрагмент текста экскурсии</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/07-09/28.04.%D0%9E%D0%B1%D0%B7%D0%BE%D1%80%20%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B5%D1%82%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B1%D0%B0%D0%B7%D1%8B%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%BE%D0%B4%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F07-09%2F28.04.%D0%9E%D0%B1%D0%B7%D0%BE%D1%80%20%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B5%D1%82%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B1%D0%B0%D0%B7%D1%8B%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%BE%D0%B4%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">28.04.Обзор нормативно-компетентностной базы экскурсовода</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 10–13</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/10-13/29.04%20%D0%B8%2030.04.%20%D0%A5%D0%B0%D0%B9%D1%80%D0%B5%D1%82%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F10-13%2F29.04%20%D0%B8%2030.04.%20%D0%A5%D0%B0%D0%B9%D1%80%D0%B5%D1%82%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2.pdf"><span class="file-badge">PDF</span><span class="file-name">29.04 и 30.04. Хайретдинова. Выбор методических приемов</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 14–16</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/14-16/04.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B81.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F14-16%2F04.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B81.pdf"><span class="file-badge">PDF</span><span class="file-name">04.05. Выбор методических приемов проведения экскурсии1</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/14-16/04.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B82.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F14-16%2F04.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B82.pdf"><span class="file-badge">PDF</span><span class="file-name">04.05. Выбор методических приемов проведения экскурсии2</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/14-16/04.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D0%A0%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B83.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F14-16%2F04.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D0%A0%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B83.pdf"><span class="file-badge">PDF</span><span class="file-name">04.05. ВыбоР методических приемов проведения экскурсии3</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 17–18</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/17-18/05.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F17-18%2F05.05.%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%BE%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B8.pdf"><span class="file-badge">PDF</span><span class="file-name">05.05. Выбор методических приемов проведения экскурсии</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/17-18/05.05.%20%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BA%D0%B8%20%D0%B0%D0%BF%D1%80%D0%BE%D0%B1%D0%B0%D1%86%D0%B8%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F17-18%2F05.05.%20%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BA%D0%B8%20%D0%B0%D0%BF%D1%80%D0%BE%D0%B1%D0%B0%D1%86%D0%B8%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">05.05. Методики апробации экскурсионного маршрута</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 19–21</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/19-21/01_%D0%A4%D0%A0%D0%A6_%D0%A0%D0%93%D0%A3%D0%A2%D0%98%D0%A1_%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85_%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F19-21%2F01_%D0%A4%D0%A0%D0%A6_%D0%A0%D0%93%D0%A3%D0%A2%D0%98%D0%A1_%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85_%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9.pdf"><span class="file-badge">PDF</span><span class="file-name">01 ФРЦ РГУТИС Использование технических средств и цифровых технологий</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/19-21/02_%D0%A4%D0%A0%D0%A6_%D0%A0%D0%93%D0%A3%D0%A2%D0%98%D0%A1_%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85_%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F19-21%2F02_%D0%A4%D0%A0%D0%A6_%D0%A0%D0%93%D0%A3%D0%A2%D0%98%D0%A1_%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85_%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9.pdf"><span class="file-badge">PDF</span><span class="file-name">02 ФРЦ РГУТИС Использование технических средств и цифровых технологий</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m2/presentations/19-21/03_%D0%A4%D0%A0%D0%A6_%D0%A0%D0%93%D0%A3%D0%A2%D0%98%D0%A1_%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85_%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm2%2Fpresentations%2F19-21%2F03_%D0%A4%D0%A0%D0%A6_%D0%A0%D0%93%D0%A3%D0%A2%D0%98%D0%A1_%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B8_%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85_%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9.pdf"><span class="file-badge">PDF</span><span class="file-name">03 ФРЦ РГУТИС Использование технических средств и цифровых технологий</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div></div></div>
+<div class="block" data-cat="doc"><h3 class="block-title">Промежуточная аттестация</h3><p class="note">Выбрать элемент 📋 Промежуточная аттестация. Модуль 2 Внимательно о...<br> 📋 Промежуточная аттестация. Модуль №2<br> Чтобы получить доступ к аттестации, убедитесь, что все видеозаписи Модуля №2 отмечены статусом «Выполнено» . Внимательно ознакомьтесь с порядком действий и важными правилами перед началом.<br> 📌 <br> Порядок действий<br> 1<br> Изучите раздел «Задание для промежуточной аттестации» учебно-методического комплекса Модуля №2 </p><div class="file-list two"></div><a class="quiz" href="https://dpo.rguts.ru/mod/quiz/view.php?id=3615" target="_blank" rel="noopener"><span class="quiz-dot"></span>Тест — проходится онлайн на платформе</a></div>
+</div></section>
+<section class="module" id="mod3">
+<button class="module-head" aria-expanded="false"><span class="module-pin">3</span><span class="module-text"><span class="module-title">Мастерство экскурсовода</span><span class="module-period">27 октября — 16 ноября</span></span><span class="module-chev" aria-hidden="true"></span></button>
+<div class="module-body">
+<p class="module-blurb">Практика ведения экскурсий: демонстрация объектов, ораторское мастерство, работа с аудиторией и конфликтами.</p>
+<div class="block" data-cat="doc"><h3 class="block-title">Учебный план и УМК</h3><div class="file-list two"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/plan.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fplan.pdf"><span class="file-badge">PDF</span><span class="file-name">Учебный план. Модуль 3</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a> <a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/umk.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fumk.pdf"><span class="file-badge">PDF</span><span class="file-name">Учебно-методический комплекс. Модуль 3</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div>
+<div class="block" data-cat="video"><h3 class="block-title">Видеозаписи занятий <span class="count">21</span></h3><div class="video-grid"><button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/01.mp4" data-id="video-m3-1" aria-label="Смотреть занятие 1"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 1</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/02.mp4" data-id="video-m3-2" aria-label="Смотреть занятие 2"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 2</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/03.mp4" data-id="video-m3-3" aria-label="Смотреть занятие 3"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 3</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/04.mp4" data-id="video-m3-4" aria-label="Смотреть занятие 4"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 4</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/05.mp4" data-id="video-m3-5" aria-label="Смотреть занятие 5"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 5</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/06.mp4" data-id="video-m3-6" aria-label="Смотреть занятие 6"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 6</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/07.mp4" data-id="video-m3-7" aria-label="Смотреть занятие 7"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 7</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/08.mp4" data-id="video-m3-8" aria-label="Смотреть занятие 8"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 8</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/09.mp4" data-id="video-m3-9" aria-label="Смотреть занятие 9"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 9</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/10.mp4" data-id="video-m3-10" aria-label="Смотреть занятие 10"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 10</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/11.mp4" data-id="video-m3-11" aria-label="Смотреть занятие 11"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 11</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/12.mp4" data-id="video-m3-12" aria-label="Смотреть занятие 12"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 12</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/13.mp4" data-id="video-m3-13" aria-label="Смотреть занятие 13"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 13</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/14.mp4" data-id="video-m3-14" aria-label="Смотреть занятие 14"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 14</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/15.mp4" data-id="video-m3-15" aria-label="Смотреть занятие 15"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 15</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/16.mp4" data-id="video-m3-16" aria-label="Смотреть занятие 16"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 16</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/17.mp4" data-id="video-m3-17" aria-label="Смотреть занятие 17"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 17</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/18.mp4" data-id="video-m3-18" aria-label="Смотреть занятие 18"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 18</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/19.mp4" data-id="video-m3-19" aria-label="Смотреть занятие 19"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 19</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/20.mp4" data-id="video-m3-20" aria-label="Смотреть занятие 20"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 20</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button>
+<button class="video" data-src="https://s3.regru.cloud/true-tysya-gid/materials/m3/videos/21.mp4" data-id="video-m3-21" aria-label="Смотреть занятие 21"><span class="video-cover"><span class="video-play">▶</span><span class="video-hill" aria-hidden="true"></span></span><span class="video-label"><b>Занятие 21</b><i>видеозапись</i></span><span class="done-toggle" data-done title="Отметить пройденным">✓</span><span class="video-progress" aria-hidden="true"><span class="video-progress-fill"></span></span></button></div></div>
+<div class="block" data-cat="pres"><h3 class="block-title">Презентации <span class="count">15</span></h3><div class="pres-grid"><div class="pres-group"><h4 class="pres-title">Занятия 1–2</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/01-02/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D0%B8%2B%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F01-02%2F%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%2B%D0%B8%2B%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0%2B%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%2B%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8.pdf"><span class="file-badge">PDF</span><span class="file-name">Структура и механика проведения экскурси</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 3–6</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/03-06/16.06.%20%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BA%D0%B8%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F03-06%2F16.06.%20%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BA%D0%B8%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2.pdf"><span class="file-badge">PDF</span><span class="file-name">16.06. Методики демонстрации экскурсионных объектов</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/03-06/16.06.%20%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D1%85%20%D0%B2%D0%B8%D0%B4%D0%BE%D0%B2%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B9.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F03-06%2F16.06.%20%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D1%85%20%D0%B2%D0%B8%D0%B4%D0%BE%D0%B2%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%B9.pdf"><span class="file-badge">PDF</span><span class="file-name">16.06. Особенности проведения различных видов экскурсий</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 7–9</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/07-09/18.06%2C%2019.06%20%D0%9E%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F07-09%2F18.06%2C%2019.06%20%D0%9E%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4.pdf"><span class="file-badge">PDF</span><span class="file-name">18.06, 19.06 Ораторское мастерство и личный бренд</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/07-09/18.06.%20%D0%9F%D1%80%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%20%D0%BF%D0%BE%20%D1%81%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8E%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B0%D0%BD%D1%82%D0%BE%D0%B2.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F07-09%2F18.06.%20%D0%9F%D1%80%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%20%D0%BF%D0%BE%20%D1%81%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8E%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B0%D0%BD%D1%82%D0%BE%D0%B2.pdf"><span class="file-badge">PDF</span><span class="file-name">18.06. Предоставление услуг по сопровождению экскурсантов</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 10–12</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/10-12/21.05.%20%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%20%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D1%81%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%BC%20%D0%BA%D0%BE%D0%B4%D0%BE%D0%BC.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F10-12%2F21.05.%20%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%20%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D1%81%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%BC%20%D0%BA%D0%BE%D0%B4%D0%BE%D0%BC.pdf"><span class="file-badge">PDF</span><span class="file-name">21.05. Диалог культур и работа с культурным кодом</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/10-12/21.05.%20%D0%9E%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F10-12%2F21.05.%20%D0%9E%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%80%D0%B5%D0%BD%D0%B4.pdf"><span class="file-badge">PDF</span><span class="file-name">21.05. Ораторское мастерство и личный бренд</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 13–14</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/13-14/%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%B8%D0%BA%D0%BE%D0%BD%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BC%D0%BE%D0%BD%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%2B%D0%98%D0%92.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F13-14%2F%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%B8%D0%BA%D0%BE%D0%BD%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BC%D0%BE%D0%BD%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%BE_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%2B%D0%98%D0%92.pdf"><span class="file-badge">PDF</span><span class="file-name">Диалог культур иконография монашество Хальзова ИВ</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/13-14/%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC%20%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B8_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%20%D0%98%D0%92.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F13-14%2F%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC%20%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B8_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%20%D0%98%D0%92.pdf"><span class="file-badge">PDF</span><span class="file-name">Диалог культур Православный храм внутри Хальзова ИВ</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/13-14/%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC%20%D1%81%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B8_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%20%D0%98%D0%92.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F13-14%2F%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC%20%D1%81%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B8_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%20%D0%98%D0%92.pdf"><span class="file-badge">PDF</span><span class="file-name">Диалог культур Православный храм снаружи Хальзова ИВ</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/13-14/%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC_%D1%82%D0%B0%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%B0%20%D0%B8%20%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%20%D0%98%D0%92.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F13-14%2F%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80_%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%85%D1%80%D0%B0%D0%BC_%D1%82%D0%B0%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%B0%20%D0%B8%20%D0%BF%D1%80%D0%B0%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D0%A5%D0%B0%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%20%D0%98%D0%92.pdf"><span class="file-badge">PDF</span><span class="file-name">Диалог культур Православный храм таинства и праздники Хальзова ИВ</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 15–16</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/15-16/23.05.%20%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%20%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D1%81%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%BC%20%D0%BA%D0%BE%D0%B4%D0%BE%D0%BC.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F15-16%2F23.05.%20%D0%94%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%20%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D1%81%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%BC%20%D0%BA%D0%BE%D0%B4%D0%BE%D0%BC.pdf"><span class="file-badge">PDF</span><span class="file-name">23.05. Диалог культур и работа с культурным кодом</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 17–19</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/17-19/25.06.%20%D0%A1%D0%B5%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D0%B8%20%D0%B0%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%87%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B0.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F17-19%2F25.06.%20%D0%A1%D0%B5%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D0%B8%20%D0%B0%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%87%D0%B8%20%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B0.pdf"><span class="file-badge">PDF</span><span class="file-name">25.06. Сегментация аудитории и адаптация подачи экскурсионного материала</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="pres-group"><h4 class="pres-title">Занятия 20–21</h4><div class="file-list"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/20-21/1_%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BE%D0%BD%D1%84%D0%BB%D0%B8%D0%BA%D1%82%D0%B0%D0%BC%D0%B8_%D0%9F%D0%9F%D0%9F_%D0%93%D0%B8%D0%B4_2026.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F20-21%2F1_%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BE%D0%BD%D1%84%D0%BB%D0%B8%D0%BA%D1%82%D0%B0%D0%BC%D0%B8_%D0%9F%D0%9F%D0%9F_%D0%93%D0%B8%D0%B4_2026.pdf"><span class="file-badge">PDF</span><span class="file-name">1 Управление конфликтами ППП Гид 2026</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a>
+<a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/m3/presentations/20-21/2_%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BE%D0%BD%D1%84%D0%BB%D0%B8%D0%BA%D1%82%D0%B0%D0%BC%D0%B8_%D0%9F%D0%9F%D0%9F_%D0%93%D0%B8%D0%B4_2026.pdf" target="_blank" rel="noopener" data-id="file-materials%2Fm3%2Fpresentations%2F20-21%2F2_%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BA%D0%BE%D0%BD%D1%84%D0%BB%D0%B8%D0%BA%D1%82%D0%B0%D0%BC%D0%B8_%D0%9F%D0%9F%D0%9F_%D0%93%D0%B8%D0%B4_2026.pdf"><span class="file-badge">PDF</span><span class="file-name">2 Управление конфликтами ППП Гид 2026</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div></div></div>
+<div class="block" data-cat="doc"><h3 class="block-title">Промежуточная аттестация</h3><div class="file-list two"></div><a class="quiz" href="https://dpo.rguts.ru/mod/quiz/view.php?id=3648" target="_blank" rel="noopener"><span class="quiz-dot"></span>Тест — проходится онлайн на платформе</a></div>
+</div></section>
+<section class="module final" id="final"><button class="module-head" aria-expanded="false"><span class="module-pin">★</span><span class="module-text"><span class="module-title">Итоговая аттестация</span><span class="module-period">17 — 23 ноября</span></span><span class="module-chev" aria-hidden="true"></span></button><div class="module-body"><p class="module-blurb">Финальный тест по всем трём модулям.</p><div class="block" data-cat="doc"><h3 class="block-title">Документы</h3><p class="note">Выбрать элемент 📋 Итоговая аттестация Внимательно ознакомьтесь с п...<br> 📋 Итоговая аттестация<br> Внимательно ознакомьтесь с порядком действий и важными правилами перед началом.<br> 📌 <br> Порядок действий<br> 1<br> Изучите раздел «Задание для итоговой аттестации» на 93 стр. учебно-методического комплекса модуля 3 <br> 2<br> Ознакомьтесь с инструкциями по прохождению итоговой аттестации<br> Открыть инструкцию <br> 🎥 Смотреть видеоинструкцию <br> 3</p><div class="file-list two"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/final/instrukciya.pdf" target="_blank" rel="noopener" data-id="file-materials%2Ffinal%2Finstrukciya.pdf"><span class="file-badge">PDF</span><span class="file-name">Инструкция по итоговой аттестации</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div><a class="quiz" href="https://dpo.rguts.ru/mod/quiz/view.php?id=3652" target="_blank" rel="noopener"><span class="quiz-dot"></span>Итоговый тест — онлайн</a></div></div></section>
+<section class="module docs" id="docs"><button class="module-head" aria-expanded="false"><span class="module-pin">✉</span><span class="module-text"><span class="module-title">Документы</span><span class="module-period">как получить диплом</span></span><span class="module-chev" aria-hidden="true"></span></button><div class="module-body"><p class="module-blurb">Диплом о профессиональной переподготовке выдаётся на бумажном носителе до 30 рабочих дней после итоговой аттестации.</p><div class="block" data-cat="doc"><h3 class="block-title">Бланки</h3><div class="file-list two"><a class="file" href="https://s3.regru.cloud/true-tysya-gid/materials/dokumenty/blank-zayavleniya.docx" target="_blank" rel="noopener" data-id="file-materials%2Fdokumenty%2Fblank-zayavleniya.docx"><span class="file-badge">DOC</span><span class="file-name">Бланк заявления</span><span class="done-toggle" data-done title="Отметить пройденным">✓</span></a></div></div><div class="block" data-cat="doc"><h3 class="block-title">Важно</h3><p class="note">Выбрать элемент Уважаемые коллеги! Удостоверение будет размещенов ...<br> Уважаемые коллеги!<br> Диплом о профессиональной переподготовке<br>выдаётся только на бумажном носителе<br> до 30 рабочих дней после завершения итоговой аттестации всей группы<br> — о готовности сообщим <br> Документ об образовании по программам профессиональной переподготовки<br> Дипломы о профессиональной переподготовке выдаются только на бума</p></div></div></section>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="theme-switch-wrap">
+    <button class="theme-switch" id="theme-toggle" aria-label="Переключить тему">
+      <span class="ts-ic" id="theme-icon">☀️</span>
+      <span class="ts-txt">
+        <b id="theme-label">Включить светлую тему</b>
+        <i id="theme-desc">Дневной режим — вернуться к светлому</i>
+      </span>
+      <span class="ts-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+  <div class="divider"></div>
+  <div><span class="compass">🧭</span><b>Тусенок·ГИД</b> — офлайн-витрина курса «Экскурсовод (гид)» · ФРЦ РГУТИС · собрано с любовью для Тусенка.</div>
+  <div class="footer-note">Все материалы принадлежат РГУТИС и предназначены для личного учебного пользования.</div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog">
+    <button class="modal-close" data-close aria-label="Закрыть">✕</button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-media" id="modal-media"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  var modules = document.querySelectorAll('.module');
+  var heads = document.querySelectorAll('.module-head');
+  var modal = document.getElementById('modal');
+  var modalMedia = document.getElementById('modal-media');
+  var modalTitle = document.getElementById('modal-title');
+  var progressFill = document.getElementById('progress-fill');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  // ===== аккордеон =====
+  heads.forEach(function(h){
+    h.addEventListener('click', function(){
+      var m = h.parentElement;
+      var open = m.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  if(modules.length){ modules[0].classList.add('open'); modules[0].querySelector('.module-head').setAttribute('aria-expanded','true'); }
+
+  // ===== toast =====
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.hidden = false;
+    requestAnimationFrame(function(){ toast.classList.add('show'); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toast.classList.remove('show');
+      setTimeout(function(){ toast.hidden = true; }, 300);
+    }, 2200);
+  }
+
+  // ===== фильтр (выпадающий) =====
+  var filterToggle = document.getElementById('filter-toggle');
+  var filterMenu = document.getElementById('filter-menu');
+  var filterEmoji = document.getElementById('filter-emoji');
+  var filterOptions = document.querySelectorAll('.filter-option');
+  var FILTER_EMOJI = {all:'🗂️', video:'🎬', pres:'📑', doc:'📄'};
+  var currentFilter = 'all';
+
+  function closeFilter(){ filterMenu.hidden = true; filterToggle.setAttribute('aria-expanded','false'); }
+  filterToggle.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = filterMenu.hidden;
+    filterMenu.hidden = !open;
+    filterToggle.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+  filterOptions.forEach(function(o){
+    o.addEventListener('click', function(){
+      filterOptions.forEach(function(x){x.classList.remove('active');});
+      o.classList.add('active');
+      currentFilter = o.getAttribute('data-filter');
+      filterEmoji.textContent = FILTER_EMOJI[currentFilter] || '🗂️';
+      applyFilter(currentFilter);
+      closeFilter();
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!filterMenu.hidden && !e.target.closest('#filter')) closeFilter();
+  });
+  function applyFilter(f){
+    document.querySelectorAll('.block').forEach(function(blk){
+      var cat = blk.getAttribute('data-cat');
+      blk.style.display = (f === 'all' || cat === f) ? '' : 'none';
+    });
+  }
+
+  // ===== модалка для видео =====
+  function openMedia(src, title, id){
+    modalMedia.innerHTML = '';
+    var v = document.createElement('video');
+    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+    modalMedia.appendChild(v);
+    if(id){ bindVideoProgress(v, id); }
+    modalTitle.textContent = title || '';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.hidden = true;
+    modalMedia.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+  modal.addEventListener('click', function(e){
+    if(e.target.getAttribute('data-close') !== null) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  // ===== прогресс просмотра видео =====
+  function getVideoProgress(){ try{ return JSON.parse(localStorage.getItem('nh-vprogress') || '{}'); }catch(e){ return {}; } }
+  function setVideoProgress(p){ try{ localStorage.setItem('nh-vprogress', JSON.stringify(p)); }catch(e){} }
+
+  function bindVideoProgress(v, id){
+    var saved = getVideoProgress()[id];
+    var lastSave = 0;
+    v.addEventListener('loadedmetadata', function(){
+      var p = getVideoProgress();
+      p[id] = p[id] || {w:0, d:0};
+      p[id].d = v.duration || 0;
+      if(saved && saved.w > 5 && saved.d > 0 && (saved.d - saved.w) > 10){
+        try{ v.currentTime = saved.w; }catch(e){}
+      }
+      setVideoProgress(p);
+    });
+    v.addEventListener('timeupdate', function(){
+      var now = Date.now();
+      if(now - lastSave < 3000) return;
+      lastSave = now;
+      var p = getVideoProgress();
+      p[id] = p[id] || {w:0, d:0};
+      p[id].w = v.currentTime || 0;
+      if(v.duration) p[id].d = v.duration;
+      setVideoProgress(p);
+      renderVideoProgress();
+    });
+    v.addEventListener('pause', function(){
+      var p = getVideoProgress();
+      p[id] = p[id] || {w:0, d:0};
+      p[id].w = v.currentTime || 0;
+      if(v.duration) p[id].d = v.duration;
+      setVideoProgress(p);
+      renderVideoProgress();
+    });
+    v.addEventListener('ended', function(){
+      var p = getVideoProgress();
+      p[id] = {w: v.duration || (p[id] ? p[id].d : 0), d: v.duration || (p[id] ? p[id].d : 0)};
+      setVideoProgress(p);
+      renderVideoProgress();
+    });
+  }
+
+  function renderVideoProgress(){
+    var p = getVideoProgress();
+    document.querySelectorAll('.video[data-id]').forEach(function(el){
+      var id = el.getAttribute('data-id');
+      var rec = p[id];
+      var fill = el.querySelector('.video-progress-fill');
+      if(!fill) return;
+      if(rec && rec.d > 0){
+        fill.style.width = Math.min(100, (rec.w / rec.d) * 100) + '%';
+      } else {
+        fill.style.width = '0';
+      }
+    });
+  }
+
+  // ===== конфетти =====
+  function confetti(x, y){
+    var colors = ['#d99a26','#e7bc63','#2c624c','#8ca98a','#b4452e','#f4f2e6','#1e4b3a'];
+    for(var i=0;i<60;i++){
+      var p = document.createElement('div');
+      var size = Math.random()*8+4;
+      p.style.cssText = 'position:fixed;left:'+(x-size/2)+'px;top:'+(y-size/2)+'px;width:'+size+'px;height:'+size+'px;'
+        +'background:'+colors[Math.floor(Math.random()*colors.length)]+';'
+        +'border-radius:'+(Math.random()>0.5?'50%':'2px')+';pointer-events:none;z-index:9999;';
+      document.body.appendChild(p);
+      var dx = (Math.random()-0.5)*320;
+      var rot = (Math.random()-0.5)*720;
+      p.style.transition = 'transform .95s cubic-bezier(.12,.6,.35,1), opacity .95s ease';
+      p.getBoundingClientRect();
+      p.style.transform = 'translate('+dx+'px,'+(Math.random()*260+160)+'px) rotate('+rot+'deg)';
+      p.style.opacity = '0';
+      (function(el){ setTimeout(function(){ el.remove(); }, 1000); })(p);
+    }
+  }
+
+  // ===== единый обработчик кликов =====
+  function itemName(item){
+    var b = item.querySelector('.video-label b');
+    if(b) return b.textContent;
+    var fn = item.querySelector('.file-name');
+    if(fn) return fn.textContent;
+    return 'Элемент';
+  }
+  document.addEventListener('click', function(e){
+    // галочка "пройдено" — не даём открыть модалку / перейти по ссылке
+    var t = e.target.closest('[data-done]');
+    if(t){
+      e.preventDefault();
+      var item = t.closest('.video[data-id], .file[data-id]');
+      if(item){
+        var id = item.getAttribute('data-id');
+        var name = itemName(item);
+        if(done[id]){ delete done[id]; showToast('«' + name + '» — отметка снята'); }
+        else {
+          done[id] = true;
+          showToast('✓ «' + name + '» — пройдено');
+          var _r = t.getBoundingClientRect();
+          confetti(_r.left + _r.width/2, _r.top + _r.height/2);
+        }
+        setDone(done);
+        refreshDoneUI();
+      }
+      return;
+    }
+    var v = e.target.closest('.video');
+    if(v){
+      openMedia(v.getAttribute('data-src'), v.querySelector('.video-label b').textContent, v.getAttribute('data-id'));
+      return;
+    }
+    var f = e.target.closest('.file[data-src]');
+    if(f){
+      var name = f.querySelector('.file-name') ? f.querySelector('.file-name').textContent : '';
+      openMedia(f.getAttribute('data-src'), name, f.getAttribute('data-id'));
+    }
+  });
+
+  // ===== прогресс-бар маршрута по скроллу =====
+  function updateScrollProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    if(progressFill) progressFill.style.width = Math.min(100, p) + '%';
+  }
+  window.addEventListener('scroll', updateScrollProgress, {passive:true});
+  updateScrollProgress();
+
+  // ===== тёмная тема =====
+  var themeToggle = document.getElementById('theme-toggle');
+  var themeIcon = document.getElementById('theme-icon');
+  var themeLabel = document.getElementById('theme-label');
+  var themeDesc = document.getElementById('theme-desc');
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    var dark = (t === 'dark');
+    themeIcon.textContent = dark ? '☀️' : '🌙';
+    themeLabel.textContent = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    themeDesc.textContent = dark ? 'Дневной режим — вернуться к светлому' : 'Ночной режим — мягче для глаз вечером';
+    try{ localStorage.setItem('nh-theme', t); }catch(e){}
+  }
+  var savedTheme = null;
+  try{ savedTheme = localStorage.getItem('nh-theme'); }catch(e){}
+  applyTheme(savedTheme || 'dark');
+  themeToggle.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  // ===== поиск =====
+  var searchBox = document.getElementById('search-box');
+  var searchInput = document.getElementById('search-input');
+  var searchClear = document.getElementById('search-clear');
+  var noResults = document.getElementById('no-results');
+
+  function getSearchText(el){
+    return (el.getAttribute('data-id') || '') + ' ' + (el.textContent || '');
+  }
+  function applySearch(q){
+    q = q.trim().toLowerCase();
+    var anyVisible = false;
+    document.querySelectorAll('.module').forEach(function(m){
+      var mVisible = false;
+      var items = m.querySelectorAll('.video, .file');
+      items.forEach(function(it){
+        var hit = !q || getSearchText(it).toLowerCase().indexOf(q) !== -1;
+        it.style.display = hit ? '' : 'none';
+        if(hit){ mVisible = true; anyVisible = true; }
+      });
+      m.querySelectorAll('.pres-group').forEach(function(g){
+        var hasVisible = Array.from(g.querySelectorAll('.file')).some(function(f){ return f.style.display !== 'none'; });
+        g.style.display = hasVisible ? '' : 'none';
+      });
+      m.querySelectorAll('.block').forEach(function(blk){
+        var hasVisible = Array.from(blk.querySelectorAll('.video, .file')).some(function(f){ return f.style.display !== 'none'; });
+        if(blk.querySelectorAll('.video, .file').length > 0){
+          blk.style.display = hasVisible ? '' : 'none';
+        } else {
+          blk.style.display = !q ? '' : 'none';
+        }
+        if(hasVisible){ mVisible = true; anyVisible = true; }
+      });
+      m.style.display = mVisible || !q ? '' : 'none';
+    });
+    noResults.style.display = (q && !anyVisible) ? 'block' : 'none';
+    if(q){
+      document.querySelectorAll('.module').forEach(function(m){
+        if(m.style.display !== 'none'){ m.classList.add('open'); m.querySelector('.module-head').setAttribute('aria-expanded','true'); }
+      });
+    }
+  }
+  searchInput.addEventListener('input', function(){
+    var v = searchInput.value;
+    searchBox.classList.toggle('has-q', !!v);
+    applySearch(v);
+  });
+  searchClear.addEventListener('click', function(){
+    searchInput.value = '';
+    searchBox.classList.remove('has-q');
+    applySearch('');
+    searchInput.focus();
+  });
+
+  // ===== отметка пройденного + прогресс =====
+  function getDone(){ try{ return JSON.parse(localStorage.getItem('nh-done') || '{}'); }catch(e){ return {}; } }
+  function setDone(d){ try{ localStorage.setItem('nh-done', JSON.stringify(d)); }catch(e){} }
+  var done = getDone();
+
+  function refreshDoneUI(){
+    document.querySelectorAll('.video[data-id], .file[data-id]').forEach(function(el){
+      el.classList.toggle('done', !!done[el.getAttribute('data-id')]);
+    });
+    document.querySelectorAll('.module').forEach(function(m){
+      var vid = m.querySelectorAll('.video[data-id]');
+      var fl = m.querySelectorAll('.file[data-id]');
+      var total = vid.length + fl.length;
+      var doneCount = 0;
+      vid.forEach(function(el){ if(done[el.getAttribute('data-id')]) doneCount++; });
+      fl.forEach(function(el){ if(done[el.getAttribute('data-id')]) doneCount++; });
+      var badge = m.querySelector('.module-done');
+      if(!badge){
+        badge = document.createElement('span');
+        badge.className = 'module-done';
+        var head = m.querySelector('.module-head');
+        if(head) head.appendChild(badge);
+      }
+      if(total > 0){ badge.textContent = doneCount + '/' + total; badge.style.display = ''; }
+      else { badge.style.display = 'none'; }
+    });
+    var allVid = document.querySelectorAll('.video[data-id]');
+    var allDone = 0;
+    allVid.forEach(function(el){ if(done[el.getAttribute('data-id')]) allDone++; });
+    var totalVid = allVid.length;
+    var stat = document.getElementById('video-done-stat');
+    if(stat) stat.textContent = allDone + ' / ' + totalVid;
+    var pct = totalVid ? Math.round((allDone / totalVid) * 100) : 0;
+    var pctEl = document.getElementById('route-pct');
+    if(pctEl) pctEl.textContent = String(pct).padStart(2, '0') + ' %';
+    var docEls = document.querySelectorAll('.file[data-id]:not([data-kind="video"])');
+    var docDone = 0;
+    docEls.forEach(function(el){ if(done[el.getAttribute('data-id')]) docDone++; });
+    var docStat = document.getElementById('docs-done-stat');
+    if(docStat) docStat.textContent = docDone + ' / ' + docEls.length;
+  }
+  refreshDoneUI();
+  renderVideoProgress();
+})();
+
+(function(){
+  var cat = document.getElementById('cat-stat');
+  if(!cat) return;
+  var label = cat.querySelector('span');
+  var phrases = ['котик','котик?','котик!','котик…','котик))'];
+  var emojis = '😺,🐱,😻,😹,😍,💖,💓'.split(',');
+  var clicks = 0;
+
+  cat.addEventListener('click', function(e){
+    clicks++;
+    if(label) label.textContent = phrases[clicks % phrases.length];
+
+    cat.classList.remove('shake');
+    void cat.offsetWidth;
+    cat.classList.add('shake');
+    cat.addEventListener('animationend', function onEnd(ev){
+      if(ev.target !== cat) return;
+      cat.classList.remove('shake');
+      cat.removeEventListener('animationend', onEnd);
+    });
+
+    var rect = cat.getBoundingClientRect();
+    var originX = e.clientX || rect.left + rect.width / 2;
+    var originY = e.clientY || rect.top + rect.height / 2;
+
+    for(var i = 0; i < 14; i++){
+      var el = document.createElement('span');
+      el.className = 'burst';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      var angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+      var dist = 80 + Math.random() * 130;
+      el.style.left = originX + 'px';
+      el.style.top = originY + 'px';
+      el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      el.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      el.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+
+      document.body.appendChild(el);
+      el.addEventListener('animationend', function(){ this.remove(); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
